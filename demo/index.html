@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Alexa Cristina (MapTheClouds)
+     SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>maplibre-sky demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; color: #1d1d1d; }
+      #map { position: absolute; inset: 0; }
+      #veil { position: absolute; inset: 0; pointer-events: none; background: #0b1230; opacity: 0; }
+      .panel {
+        position: absolute; top: 12px; left: 12px; width: min(300px, calc(100% - 24px)); max-height: calc(100% - 24px);
+        overflow: auto; box-sizing: border-box; padding: 12px 14px; background: #ffffff; border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      }
+      .panel h1 { font-size: 16px; margin: 0 0 6px; }
+      .panel p { margin: 0 0 8px; }
+      fieldset { border: 1px solid #767676; border-radius: 4px; margin: 8px 0; padding: 6px 10px; }
+      legend { padding: 0 4px; }
+      label { cursor: pointer; }
+      input[type='range'] { width: 100%; }
+      input:focus-visible, button:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+      .row { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+      #now { font-weight: 600; min-height: 1.4em; }
+    </style>
+  </head>
+  <body>
+    <div id="map" role="region" aria-label="Map with the sky and weather of the chosen hour"></div>
+    <div id="veil" aria-hidden="true"></div>
+    <section class="panel" aria-labelledby="title">
+      <h1 id="title">Sky and weather</h1>
+      <p>The sky, the fog and the weather above the Inn valley near Innsbruck, by the hour.</p>
+      <div class="row">
+        <label for="date">Date</label>
+        <input type="date" id="date" value="2026-06-21" />
+      </div>
+      <label for="time">Local time (Europe/Vienna)</label>
+      <input type="range" id="time" min="0" max="1439" step="5" value="1230" aria-describedby="now" />
+      <p id="now" aria-live="polite"></p>
+      <fieldset>
+        <legend>Precipitation</legend>
+        <div class="row"><input type="radio" name="precip" id="p-none" value="none" checked /><label for="p-none">None</label></div>
+        <div class="row"><input type="radio" name="precip" id="p-rain" value="rain" /><label for="p-rain">Rain</label></div>
+        <div class="row"><input type="radio" name="precip" id="p-snow" value="snow" /><label for="p-snow">Snow</label></div>
+      </fieldset>
+      <fieldset>
+        <legend>Air</legend>
+        <div class="row"><input type="checkbox" id="fog" /><label for="fog">Valley fog</label></div>
+        <div class="row"><input type="checkbox" id="clouds" /><label for="clouds">Clouds</label></div>
+        <div class="row"><input type="checkbox" id="veil-on" checked /><label for="veil-on">Darken the map at night</label></div>
+      </fieldset>
+      <div class="row"><input type="checkbox" id="still" /><label for="still">Stop the motion</label></div>
+      <p id="status" aria-live="polite">Loading the terrain...</p>
+    </section>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
